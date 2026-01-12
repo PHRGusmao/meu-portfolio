@@ -1,0 +1,119 @@
+<section id="projects" class="py-24 bg-[#0f172a] px-6 relative overflow-hidden">
+  <div
+    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-[120px] pointer-events-none">
+  </div>
+
+  <div class="container mx-auto max-w-6xl relative z-10">
+
+    <div class="mb-16 animate-[fadeInUp_0.8s_ease-out]">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-px w-12 bg-blue-500"></div>
+        <span class="text-blue-500 font-mono text-xs font-bold uppercase tracking-[0.3em]">Soluções & Engenharia</span>
+      </div>
+      <h3 class="text-4xl md:text-5xl font-black text-white italic tracking-tighter">
+        Projetos em Destaque<span class="text-blue-500">.</span>
+      </h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      @for (p of projects; track p.id) {
+      <div (click)="openProject(p)"
+        class="group cursor-pointer relative overflow-hidden rounded-[40px] bg-slate-900/40 border border-slate-800 p-8 hover:border-blue-500/50 hover:bg-slate-800/40 transition-all duration-500 hover:-translate-y-2">
+
+        <div class="flex justify-between items-start mb-8">
+          <div
+            [class]="'p-5 rounded-2xl bg-gradient-to-br ' + p.cor + ' shadow-2xl group-hover:scale-110 transition-transform duration-500'">
+            <i class="bi {{p.icon}} text-white text-3xl"></i>
+          </div>
+          <div class="flex items-center gap-2 text-slate-500 group-hover:text-blue-400 transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-widest">Detalhes</span>
+            <i class="bi bi-arrow-up-right-circle-fill text-2xl"></i>
+          </div>
+        </div>
+
+        <h4 class="text-2xl font-black text-white mb-3 group-hover:text-blue-400 transition-colors">{{ p.titulo }}</h4>
+        <p class="text-slate-400 text-sm mb-8 leading-relaxed line-clamp-2 italic">
+          "{{ p.resumo }}"
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          @for (tag of p.tags; track tag) {
+          <span
+            class="text-[9px] font-black px-3 py-1.5 bg-slate-950 text-slate-400 rounded-lg uppercase tracking-widest border border-slate-800 group-hover:border-blue-500/30 transition-colors">
+            {{ tag }}
+          </span>
+          }
+        </div>
+      </div>
+      }
+    </div>
+
+    @if (selectedProject) {
+    <div
+      class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-6 bg-slate-950/95 backdrop-blur-md animate-[fadeIn_0.2s_ease-out]">
+
+      <div
+        class="bg-slate-900 border border-slate-800 w-full max-w-3xl rounded-[48px] overflow-hidden shadow-[0_0_50px_-12px_rgba(37,99,235,0.25)] relative">
+
+        <button (click)="closeProject()"
+          class="absolute top-6 right-8 z-[110] text-white/50 hover:text-white hover:rotate-90 transition-all duration-300">
+          <i class="bi bi-x-lg text-2xl"></i>
+        </button>
+
+        <div [class]="'relative h-48 bg-gradient-to-r ' + selectedProject.cor + ' p-10 flex flex-col justify-end'">
+          <div class="absolute top-0 right-0 opacity-10 p-4">
+            <i class="bi {{selectedProject.icon}} text-[120px]"></i>
+          </div>
+          <div class="relative z-10">
+            <h2 class="text-3xl md:text-4xl font-black text-white leading-none mb-2">{{ selectedProject.titulo }}</h2>
+            <p class="text-white/80 font-medium tracking-wide uppercase text-xs">{{ selectedProject.subtitulo }}</p>
+          </div>
+        </div>
+
+        <div class="p-8 md:p-12 overflow-y-auto max-h-[60vh]">
+          <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+
+            <div class="lg:col-span-3">
+              <h5 class="text-blue-400 font-black uppercase text-[10px] tracking-[0.2em] mb-4">Visão Geral</h5>
+              <p class="text-slate-300 leading-relaxed text-lg">
+                {{ selectedProject.detalhes }}
+              </p>
+            </div>
+
+            <div class="lg:col-span-2">
+              <div class="bg-slate-950/50 rounded-3xl p-6 border border-slate-800">
+                <h6 class="text-white font-bold text-sm mb-5 flex items-center gap-2">
+                  <i class="bi bi-stars text-blue-500"></i>
+                  Principais Entregas
+                </h6>
+                <ul class="space-y-4">
+                  @for (entrega of selectedProject.entregas; track entrega) {
+                  <li class="flex items-start gap-3">
+                    <i class="bi bi-check2-all text-blue-500 mt-1"></i>
+                    <span class="text-slate-400 text-xs font-medium leading-tight">{{ entrega }}</span>
+                  </li>
+                  }
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="bg-slate-950/80 p-6 px-12 border-t border-slate-800 flex justify-between items-center">
+          <div class="flex gap-2">
+            @for (tag of selectedProject.tags; track tag) {
+            <span class="text-[8px] text-slate-500 font-bold uppercase">{{ tag }}</span>
+            }
+          </div>
+          <button (click)="closeProject()"
+            class="text-white text-xs font-black uppercase tracking-widest bg-blue-600 px-6 py-2 rounded-full hover:bg-blue-700 transition-colors">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+    }
+
+  </div>
+</section>

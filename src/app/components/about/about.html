@@ -1,0 +1,67 @@
+<section id="about" class="min-h-screen bg-[#0f172a] py-24 px-6 border-t border-slate-800/50">
+  <div class="container mx-auto max-w-6xl">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-end mb-20 animate-[fadeInUp_1s_ease-out]">
+      <div>
+        <h2 class="text-blue-500 font-mono font-bold tracking-widest uppercase mb-4 text-sm">// Sobre minha trajetória
+        </h2>
+        <h3 class="text-4xl md:text-6xl font-black text-white leading-tight">
+          De salvar vidas a proteger <span class="text-blue-500 italic">ecossistemas de dados.</span>
+        </h3>
+      </div>
+      <p class="text-slate-400 text-lg leading-relaxed border-l-2 border-blue-600 pl-6">
+        Minha carreira não começou no teclado, mas no campo. A transição de <strong>Bombeiro Civil</strong> para a
+        <strong>Engenharia de Software</strong> me deu uma perspectiva única: código não é apenas sintaxe, é uma
+        ferramenta de suporte à vida e aos negócios.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      @for (etapa of jornada; track etapa.titulo) {
+      <div
+        class="group relative p-8 bg-slate-900/40 border border-slate-800 rounded-[35px] hover:border-blue-500/30 transition-all duration-500">
+        <div
+          class="absolute -top-4 left-8 px-4 py-1 bg-blue-600 rounded-lg text-[10px] font-black uppercase tracking-tighter text-white">
+          {{ etapa.periodo }}
+        </div>
+
+        <div
+          class="mb-6 h-16 w-16 flex items-center justify-center rounded-2xl bg-slate-800 group-hover:scale-110 transition-transform duration-500">
+          <i class="bi {{etapa.icon}} {{etapa.cor}} text-3xl"></i>
+        </div>
+
+        <h4 class="text-xl font-bold text-white mb-4 group-hover:text-blue-400 transition-colors">{{ etapa.titulo }}
+        </h4>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          {{ etapa.descricao }}
+        </p>
+      </div>
+      }
+    </div>
+
+    <div class="mt-16 p-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-[40px] animate-[fadeInUp_1.3s_ease-out]">
+      <div class="bg-slate-950 rounded-[39px] p-8 md:p-12 flex flex-col md:flex-row items-center gap-10">
+        <div class="flex-1 text-center md:text-left">
+          <div
+            class="inline-block px-3 py-1 bg-purple-500/10 text-purple-400 rounded-full text-[10px] font-bold uppercase mb-4 border border-purple-500/20">
+            Comunidade & Educação
+          </div>
+          <h4 class="text-3xl font-black text-white mb-4 italic">Tech Speaker em ETECs & FATECs</h4>
+          <p class="text-slate-400 text-lg">
+            Acredito no poder da educação técnica. Compartilho minha jornada para mostrar que o esforço direcionado e a
+            resiliência transformam qualquer realidade.
+          </p>
+        </div>
+        <div class="flex gap-4 items-center justify-center flex-wrap">
+          <i class="bi bi-megaphone-fill text-5xl text-white/20"></i>
+          <div class="h-12 w-px bg-slate-800 hidden md:block"></div>
+          <div class="text-center">
+            <div class="text-3xl font-black text-white">10+</div>
+            <div class="text-[10px] text-slate-500 uppercase font-bold tracking-widest">Palestras</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

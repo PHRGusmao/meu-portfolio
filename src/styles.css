@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  /* Animação dos círculos de fundo */
+  --animate-blob: blob 7s infinite;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  /* Animação de entrada suave */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  @apply bg-slate-50 text-slate-900 overflow-x-hidden;
+}
+
+/* Forçamos o Dark Mode para o estilo moderno que você gostou */
+.dark-theme {
+  @apply bg-[#0f172a] text-white;
+}
+
+/* Espaçamento entre as categorias de skills */
+.space-y-8> :not([hidden])~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(2rem * var(--tw-space-y-reverse));
+}
+
+/* Efeito de brilho nos ícones ao passar o mouse */
+.group:hover i {
+  filter: drop-shadow(0 0 8px currentColor);
+  transition: all 0.3s ease;
+}
+
+
+/* Efeito de Vidro e Bordas do Footer */
+footer {
+  /* Garante que o footer se destaque do fundo levemente */
+  background: linear-gradient(to bottom, #0f172a, #020617);
+}
+
+/* Animação do Botão WhatsApp (Pulso sutil) */
+.bg-green-600\/10 {
+  position: relative;
+  overflow: hidden;
+}
+
+.bg-green-600\/10::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.2);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bg-green-600\/10:hover::after {
+  opacity: 1;
+}
+
+/* Transições suaves para os ícones sociais */
+footer a i {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+footer a:hover i {
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* Responsividade de Margens */
+@media (max-width: 768px) {
+  footer {
+    padding-bottom: 5rem;
+    /* Espaço extra para navegação mobile se necessário */
+  }
+}

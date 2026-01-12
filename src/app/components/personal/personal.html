@@ -1,0 +1,69 @@
+<section id="personal" class="py-24 bg-[#020617] px-6">
+  <div class="container mx-auto max-w-6xl">
+
+    <div class="flex flex-col lg:flex-row gap-16 items-center mb-20">
+      <div class="flex-1">
+        <h2 class="text-blue-500 font-mono text-xs font-bold uppercase tracking-[0.3em] mb-4">// Lifestyle</h2>
+        <h3 class="text-4xl md:text-5xl font-black text-white italic mb-8">
+          Além do <span class="text-blue-500">Terminal.</span>
+        </h3>
+        <p class="text-slate-400 text-lg leading-relaxed">
+          A excelência técnica é sustentada pelo que vivemos fora das telas. Sou movido por curiosidade: seja decifrando uma partitura no violão ou analisando a fotografia de um filme clássico.
+        </p>
+      </div>
+
+      <div class="flex-1 grid grid-cols-2 gap-4">
+        @for (hobby of hobbies; track hobby.nome) {
+          <div class="p-6 rounded-[32px] bg-slate-900/40 border border-slate-800/50 group">
+            <i class="bi {{ hobby.icon }} text-2xl {{ hobby.cor.split(' ')[1] }} mb-4 block"></i>
+            <h4 class="text-white font-bold text-sm">{{ hobby.nome }}</h4>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <div class="relative p-10 rounded-[48px] bg-gradient-to-br from-red-600/10 to-orange-600/10 border border-red-500/20 overflow-hidden group">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-3 bg-red-500 rounded-2xl shadow-lg shadow-red-500/20">
+              <i class="bi bi-shield-heart text-white text-2xl"></i>
+            </div>
+            <span class="text-red-400 font-black uppercase text-[10px] tracking-widest">Voluntariado Social</span>
+          </div>
+          <h4 class="text-3xl font-black text-white mb-4 italic">Bombeiro Instrutor</h4>
+          <p class="text-slate-400 leading-relaxed mb-6">
+            Aos fins de semana, troco o código pelo fardamento voluntário. Atuo como instrutor para crianças, ensinando prevenção e primeiros socorros, moldando cidadãos mais preparados.
+          </p>
+          <div class="flex items-center gap-2 text-red-500 font-bold text-xs">
+            <i class="bi bi-calendar-check"></i>
+            <span>Sábados e Domingos</span>
+          </div>
+        </div>
+        <i class="bi bi-fire absolute -right-4 -bottom-4 text-[120px] text-red-500/5 group-hover:scale-110 transition-transform"></i>
+      </div>
+
+      <div class="relative p-10 rounded-[48px] bg-gradient-to-br from-blue-600/10 to-purple-600/10 border border-blue-500/20 overflow-hidden group">
+        <div class="relative z-10">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-3 bg-blue-600 rounded-2xl shadow-lg shadow-blue-500/20">
+              <i class="bi bi-megaphone-fill text-white text-2xl"></i>
+            </div>
+            <span class="text-blue-400 font-black uppercase text-[10px] tracking-widest">Educação Tech</span>
+          </div>
+          <h4 class="text-3xl font-black text-white mb-4 italic">Tech Speaker</h4>
+          <p class="text-slate-400 leading-relaxed mb-6">
+            Retribuindo o conhecimento em ETECs e FATECs. Acredito que a tecnologia é a maior ferramenta de ascensão social e compartilho minha jornada para inspirar novos talentos.
+          </p>
+          <div class="flex items-center gap-2 text-blue-500 font-bold text-xs">
+            <i class="bi bi-people-fill"></i>
+            <span>+10 Instituições Impactadas</span>
+          </div>
+        </div>
+        <i class="bi bi-mic-fill absolute -right-4 -bottom-4 text-[120px] text-blue-500/5 group-hover:scale-110 transition-transform"></i>
+      </div>
+
+    </div>
+  </div>
+</section>
